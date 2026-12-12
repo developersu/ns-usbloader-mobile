@@ -6,4 +6,10 @@
         product-id="12288"
     />
 
+    <!-- RCM mode: NVIDIA/Android device in recovery (0x0955:0x7321) -->
+    <usb-device
+        vendor-id="2389"
+        product-id="29473"
+    />
+
 </resources>

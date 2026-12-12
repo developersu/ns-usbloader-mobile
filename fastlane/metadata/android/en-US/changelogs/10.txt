@@ -1,0 +1,2 @@
+Added Fusée Gelée RCM payload injection support: send a payload file to a NS in RCM mode. This feature requires Android 5.0 (API 21) or higher.
+Includes optional auto-send when an NS in RCM-mode connects.

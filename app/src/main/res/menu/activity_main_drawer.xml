@@ -32,6 +32,10 @@
     <item android:title="@string/other">
         <menu>
             <item
+                android:id="@+id/nav_rcm"
+                android:icon="@drawable/ic_rcm"
+                android:title="@string/rcm" />
+            <item
                 android:id="@+id/nav_settings"
                 android:icon="@drawable/ic_settings"
                 android:title="@string/settings" />

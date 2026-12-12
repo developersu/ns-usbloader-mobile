@@ -101,10 +101,7 @@ public class MainActivity extends AppCompatActivity implements
 
         outState.putParcelableArrayList("DATASET_LIST", nspElements);
         outState.putParcelable("USB_HELPER", usbHelper);
-        MenuItem checkedItem = drawerNavView.getCheckedItem();
-        outState.putInt("PROTOCOL", checkedItem != null ?
-                checkedItem.getItemId():
-                R.id.nav_tf_usb);
+        outState.putInt("PROTOCOL", selector.getSelected());
     }
 
     @Override
@@ -166,6 +163,9 @@ public class MainActivity extends AppCompatActivity implements
         else if (R.id.nav_about == item.getItemId()) {
             startActivity(new Intent(this, AboutActivity.class));
         }
+        else if (R.id.nav_rcm == item.getItemId()) {
+            startActivity(new Intent(this, RcmActivity.class));
+        }
 
         ((DrawerLayout) findViewById(R.id.drawer_layout)).closeDrawer(GravityCompat.START);
         return true;
@@ -174,6 +174,10 @@ public class MainActivity extends AppCompatActivity implements
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // NS in RCM mode is handled by the dedicated payload injector screen.
+        if (forwardRcmLaunch(getIntent()))
+            return;
 
         setContentView(R.layout.activity_main);
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -193,7 +197,7 @@ public class MainActivity extends AppCompatActivity implements
             nspElements = savedInstanceState.getParcelableArrayList("DATASET_LIST");
             usbHelper = savedInstanceState.getParcelable("USB_HELPER");
             usbHelper.restoreState(getApplicationContext());
-            selector.select(savedInstanceState.getInt("PROTOCOL", R.id.nav_tf_usb));
+            selector.select(savedInstanceState.getInt("PROTOCOL", PROTO_TF_USB));
         }
         else { //savedInstanceState == null
             UsbDevice ns = getIntent().getParcelableExtra(UsbManager.EXTRA_DEVICE);    // If it's started initially, then check if it's started from notification.
@@ -260,6 +264,36 @@ public class MainActivity extends AppCompatActivity implements
 
         requestNotificationsPermission();
         requestIntranetPermission();
+    }
+
+    /**
+     * If an ATTACHED intent carries a NS in RCM mode, hand over to {@link RcmActivity}
+     * instead of showing the (unusable) file list. Returns true when the launch was forwarded.
+     * Detach intents carry the same device extra but must not trigger the handover -
+     * e.g. the NS detaches right after a successful injection.
+     * */
+    private boolean forwardRcmLaunch(Intent intent) {
+        if (intent == null || ! UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(intent.getAction()))
+            return false;
+
+        UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+        if (! UsbHelper.isRcmDevice(device))
+            return false;
+
+        startActivity(new Intent(this, RcmActivity.class)
+                .putExtra(UsbManager.EXTRA_DEVICE, device));
+        finish();
+        return true;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        // launchMode is "singleInstance", so a running (background) instance receives
+        // the USB attach intent here instead of in onCreate - RCM forwarding applies too.
+        forwardRcmLaunch(intent);
     }
 
     private boolean requestNotificationsPermission() {
@@ -422,7 +456,7 @@ public class MainActivity extends AppCompatActivity implements
             serviceStartIntent.putExtra(NSS_PHONE_PORT, sp.getInt("SServerPort", DEFAULT_PHONE_PORT));
         }
         else {
-            UsbDevice usbDevice = usbHelper.get();
+            UsbDevice usbDevice = usbHelper.get(selector.getSelected());
             if (usbDevice == null) {
                 // If it's still not connected then it's really not connected.
                 NsUtils.getAlertWindow(this,
@@ -475,6 +509,8 @@ public class MainActivity extends AppCompatActivity implements
 
             switch (intent.getAction()) {
                 case UsbManager.ACTION_USB_DEVICE_ATTACHED:
+                    if (forwardRcmLaunch(intent)) // RCM device -> dedicated payload injector screen
+                        break;
                     usbHelper = new UsbHelper(getApplicationContext(),
                             intent.getParcelableExtra(UsbManager.EXTRA_DEVICE));
                     break;

@@ -36,11 +36,24 @@ public class UsbHelper implements Parcelable {
         parcel.writeParcelable(ns, 0);
     }
 
-    private static final int VID = 0x057e;
-    private static final int PID = 0x3000;
+    // Awoo/GoldLeaf
+    private static final int HOMEWEBREW_VID = 0x057e;
+    private static final int HOMEWEBREW_PID = 0x3000;
+    // RCM
+    private static final int RCM_VID = 0x0955;
+    private static final int RCM_PID = 0x7321;
 
     private UsbDevice ns;
     private UsbManager usbManager;
+
+    /**
+     * True for a NS sitting in RCM mode (the device RcmActivity injects into).
+     * */
+    public static boolean isRcmDevice(UsbDevice device) {
+        return device != null
+                && device.getVendorId() == RCM_VID
+                && device.getProductId() == RCM_PID;
+    }
 
     private UsbHelper(Parcel parcel) {
         ns = parcel.readParcelable(UsbDevice.class.getClassLoader());
@@ -51,10 +64,22 @@ public class UsbHelper implements Parcelable {
         this.ns = ns;
     }
 
-    public UsbDevice get() {
-        if (ns == null) {
+    private static boolean matchesProtocol(UsbDevice device, int protocol) {
+        if (device == null)
+            return false;
+        if (protocol == NsConstants.PROTO_RCM_USB)
+            return device.getVendorId() == RCM_VID && device.getProductId() == RCM_PID;
+        return device.getVendorId() == HOMEWEBREW_VID && device.getProductId() == HOMEWEBREW_PID;
+    }
+
+    /**
+     * Returns the connected NS device suitable for the given protocol (or null).
+     * */
+    public UsbDevice get(int protocol) {
+        if (! matchesProtocol(ns, protocol)) {
+            ns = null;
             for (UsbDevice device : usbManager.getDeviceList().values()) {
-                if (device.getVendorId() == VID && device.getProductId() == PID) {
+                if (matchesProtocol(device, protocol)) {
                     ns = device;
                     break;
                 }

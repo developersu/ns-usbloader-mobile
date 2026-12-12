@@ -1,5 +1,7 @@
 package com.blogspot.developersu.ns_usbloader.view;
 
+import static com.blogspot.developersu.ns_usbloader.NsUtils.getCuteSize;
+
 import android.view.View;
 import android.widget.CheckedTextView;
 import android.widget.TextView;
@@ -7,8 +9,6 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blogspot.developersu.ns_usbloader.R;
-
-import java.util.Locale;
 
 public class NspViewHolder extends RecyclerView.ViewHolder {
     private final CheckedTextView nspCTV;
@@ -21,7 +21,7 @@ public class NspViewHolder extends RecyclerView.ViewHolder {
         nspCTV = itemTV.findViewById(R.id.checkedCTV);
         sizeTV = itemTV.findViewById(R.id.sizeTV);
         statusTV = itemTV.findViewById(R.id.statusTV);
-        nspCTV.setOnClickListener(e->{
+        nspCTV.setOnClickListener(e -> {
             nspCTV.toggle();
             element.setSelected(nspCTV.isChecked());
         });
@@ -35,19 +35,7 @@ public class NspViewHolder extends RecyclerView.ViewHolder {
         statusTV.setText(element.getStatus());
     }
 
-    private String getCuteSize(long byteSize) {
-        final Locale locale = Locale.getDefault();
-        double size;
-
-        if ((size = byteSize/1024.0/1024.0/1024.0) > 1)
-            return String.format(locale, "%.2f GB", size);
-        else if ((size = byteSize/1024.0/1024.0) > 1)
-            return String.format(locale, "%.2f MB", size);
-        else
-            return String.format(locale, "%.2f kB", byteSize/1024.0);
-    }
-
-    public NSPElement getData(){
+    public NSPElement getData() {
         return element;
     }
 }

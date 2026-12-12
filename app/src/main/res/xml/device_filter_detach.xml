@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Devices whose DETACH should wake MainActivity. Deliberately excludes the RCM
+     device (0x0955:0x7321): it detaches right after a successful payload injection,
+     and that must not pull the file list to the front over the injector's result. -->
+<resources>
+
+    <usb-device
+        vendor-id="1406"
+        product-id="12288"
+    />
+
+</resources>

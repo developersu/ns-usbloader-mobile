@@ -13,6 +13,7 @@ import static com.blogspot.developersu.ns_usbloader.NsConstants.NSS_PHONE_PORT;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.NSS_PROTOCOL;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.NS_PROGRESS;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.PROTO_GL_USB;
+import static com.blogspot.developersu.ns_usbloader.NsConstants.PROTO_RCM_USB;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.PROTO_TF_NET;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.PROTO_TF_USB;
 import static com.blogspot.developersu.ns_usbloader.NsConstants.PROTO_UNKNOWN;
@@ -108,6 +109,14 @@ public class TransferService extends Service {
                         intent.getStringExtra(NSS_NS_IP),
                         intent.getStringExtra(NSS_PHONE_IP),
                         intent.getIntExtra(NSS_PHONE_PORT, 6042));
+            case PROTO_RCM_USB:
+                usbDevice = intent.getParcelableExtra(NSS_NS_DEVICE);
+                return new RcmPayload(getApplicationContext(),
+                        nspElements,
+                        this::progressUpdate,
+                        this::finish,
+                        usbDevice,
+                        (UsbManager) getSystemService(Context.USB_SERVICE));
             default:
                 throw new Exception("Incorrectly defined protocol "+protocol);
         }

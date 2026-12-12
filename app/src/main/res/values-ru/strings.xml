@@ -51,4 +51,24 @@
     <string name="application_needs_usb">Приложению требуется разрешение на доступ к USB</string>
     <string name="application_needs_notifications">Приложению требуется разрешение на показ уведомлений</string>
     <string name="application_needs_local_net">Приложению требуется разрешение на использование локальной сети</string>
+
+    <!-- RCM payload injection -->
+    <string name="rcm">RCM payload (Fusee Gelée)</string>
+    <string name="rcm_status_sent">Payload отправлен. Проверьте NS.</string>
+    <string name="rcm_err_not_supported">Это устройство не поддерживает загрузку RCM payload (недоступен JNI)</string>
+    <string name="rcm_err_device_id">Не удалось прочитать ID устройства RCM</string>
+    <string name="rcm_err_chunk_failed">Ошибка отправки фрагмента payload %1$d</string>
+    <string name="rcm_err_interrupted">Отправка прервана. Необходимо заново войти в режим RCM на NS.</string>
+    <string name="rcm_err_smash_failed">Не удалось выполнить stack-smash (код %1$d)</string>
+    <string name="rcm_no_payload">Payload не выбран</string>
+    <string name="rcm_select_payload_btn">Выбрать payload</string>
+    <string name="rcm_recents_btn">Недавние</string>
+    <string name="rcm_send_btn">Отправить payload</string>
+    <string name="rcm_recents_dialog_title">Недавние payload</string>
+    <string name="rcm_clear_recents">Очистить список</string>
+    <string name="rcm_no_recents">Недавних payload пока нет</string>
+    <string name="rcm_err_recent_expired">Этот payload файл недоступен. Выберите его заново.</string>
+    <string name="rcm_err_no_payload_selected">Сначала выберите файл payload</string>
+    <string name="rcm_err_payload_size">Размер payload должен быть от %1$d до %2$d байт</string>
+    <string name="settings_rcm_auto_send">Отправлять RCM payload автоматически при подключении NS</string>
 </resources>

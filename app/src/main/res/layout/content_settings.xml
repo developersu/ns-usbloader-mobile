@@ -136,4 +136,19 @@
 
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/rcmSettingsHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:text="@string/rcm"
+        android:textStyle="bold|italic" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/autoRcmSW"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_rcm_auto_send" />
+
 </LinearLayout>

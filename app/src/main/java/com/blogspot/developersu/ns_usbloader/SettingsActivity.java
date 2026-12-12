@@ -29,6 +29,7 @@ public class SettingsActivity extends AppCompatActivity {
     private EditText serverIp;
     private EditText servPort;
     private SwitchCompat autoDetectIp;
+    private SwitchCompat autoSendRcm;
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -55,6 +56,7 @@ public class SettingsActivity extends AppCompatActivity {
         serverIp = findViewById(R.id.servAddrTextEdit);
         servPort = findViewById(R.id.servPortTextEdit);
         autoDetectIp = findViewById(R.id.autoDetectIpSW);
+        autoSendRcm = findViewById(R.id.autoRcmSW);
 
         IpInputFilter ipInputFilter = new IpInputFilter();
         nsIp.setFilters(new InputFilter[]{ipInputFilter});
@@ -68,6 +70,7 @@ public class SettingsActivity extends AppCompatActivity {
             themeSpinner.setSelection(preferences.getInt("ApplicationTheme", 0));
             nsIp.setText(preferences.getString("SNsIP", "192.168.1.42"));
             autoDetectIp.setChecked(preferences.getBoolean("SAutoIP", true));
+            autoSendRcm.setChecked(preferences.getBoolean("SAutoRcm", false));
             serverIp.setText(preferences.getString("SServerIP", "192.168.1.142"));
             servPort.setText(String.valueOf(preferences.getInt("SServerPort", 6042)));
         }
@@ -84,6 +87,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         editor.putInt("ApplicationTheme", themeSpinner.getSelectedItemPosition());
         editor.putBoolean("SAutoIP", autoDetectIp.isChecked());
+        editor.putBoolean("SAutoRcm", autoSendRcm.isChecked());
 
         String nsIpNumber = nsIp.getText().toString();
         if (nsIpNumber.matches(IP_REGEXP))

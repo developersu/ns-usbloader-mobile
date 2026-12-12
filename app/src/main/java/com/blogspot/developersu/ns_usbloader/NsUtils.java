@@ -37,6 +37,18 @@ public class NsUtils {
         return result;
     }
 
+    public static String getCuteSize(long byteSize) {
+        final java.util.Locale locale = java.util.Locale.getDefault();
+        double size;
+
+        if ((size = byteSize/1024.0/1024.0/1024.0) > 1)
+            return String.format(locale, "%.2f GB", size);
+        else if ((size = byteSize/1024.0/1024.0) > 1)
+            return String.format(locale, "%.2f MB", size);
+        else
+            return String.format(locale, "%.2f kB", byteSize/1024.0);
+    }
+
     public static void nsSnack(View view, String text){
         Snackbar.make(view,
                 text,

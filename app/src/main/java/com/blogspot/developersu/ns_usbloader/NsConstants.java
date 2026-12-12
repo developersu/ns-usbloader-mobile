@@ -24,6 +24,7 @@ public class NsConstants {
     public static final int PROTO_TF_USB = 10;
     public static final int PROTO_TF_NET = 20;
     public static final int PROTO_GL_USB = 30;
+    public static final int PROTO_RCM_USB = 40;
 
     // Default settings
     public static final String DEFAULT_NS_IP = "192.168.1.42";

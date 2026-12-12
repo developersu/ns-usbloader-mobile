@@ -34,6 +34,12 @@
             android:label="@string/title_activity_about"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
+            android:name=".RcmActivity"
+            android:label="@string/rcm"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:launchMode="singleTop"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:exported="true"
@@ -53,7 +59,7 @@
                 android:resource="@xml/device_filter" />
             <meta-data
                 android:name="android.hardware.usb.action.USB_DEVICE_DETACHED"
-                android:resource="@xml/device_filter" />
+                android:resource="@xml/device_filter_detach" />
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.BROWSABLE" />

@@ -3,6 +3,7 @@ package com.blogspot.developersu.ns_usbloader.service;
 import static java.lang.Thread.currentThread;
 
 import android.content.Context;
+import android.hardware.usb.UsbConstants;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbDeviceConnection;
 import android.hardware.usb.UsbEndpoint;
@@ -29,6 +30,16 @@ public abstract class UsbTransfer extends TransferTask {
                           Consumer<ServiceResultingDataSet> serviceCallback,
                           UsbDevice usbDevice,
                           UsbManager usbManager) throws Exception{
+        this(context, nspElements, progressCallback, serviceCallback, usbDevice, usbManager, false);
+    }
+
+    protected UsbTransfer(Context context,
+                          ArrayList<NSPElement> nspElements,
+                          Consumer<Integer> progressCallback,
+                          Consumer<ServiceResultingDataSet> serviceCallback,
+                          UsbDevice usbDevice,
+                          UsbManager usbManager,
+                          boolean forceClaim) throws Exception{
         super(context, nspElements, progressCallback, serviceCallback);
 
         if (usbManager == null) {
@@ -37,13 +48,30 @@ public abstract class UsbTransfer extends TransferTask {
         }
 
         usbInterface = usbDevice.getInterface(0);
-        epIn = usbInterface.getEndpoint(0); // For bulk read
-        epOut = usbInterface.getEndpoint(1); // For bulk write
+        for (int i = 0; i < usbInterface.getEndpointCount(); i++) {
+            UsbEndpoint ep = usbInterface.getEndpoint(i);
+            if (ep.getType() != UsbConstants.USB_ENDPOINT_XFER_BULK)
+                continue;
+            if (ep.getDirection() == UsbConstants.USB_DIR_IN && epIn == null)
+                epIn = ep;
+            else if (ep.getDirection() == UsbConstants.USB_DIR_OUT && epOut == null)
+                epOut = ep;
+        }
+        if (epIn == null || epOut == null) {
+            throw new Exception("USB: required bulk endpoints not found");
+        }
         deviceConnection = usbManager.openDevice(usbDevice);
 
-        if ( ! deviceConnection.claimInterface(usbInterface, false)) {
+        if ( ! deviceConnection.claimInterface(usbInterface, forceClaim)) {
             throw new Exception("USB: failed to claim interface");
         }
+    }
+
+    /**
+     * Raw connection, needed for control/file-descriptor level operations (RCM smash).
+     * */
+    protected UsbDeviceConnection getConnection() {
+        return deviceConnection;
     }
 
     // Find NSPElement in nspElements
@@ -86,6 +114,17 @@ public abstract class UsbTransfer extends TransferTask {
                 return Arrays.copyOf(readBuffer, readResult);
         }
         throw new Exception(errorMessage);
+    }
+
+    /**
+     * Single bulk-IN read for RCM NS ID within. Fails fast instead of retrying
+     * */
+    protected byte[] readUsbOnce(String errorMessage) throws Exception {
+        byte[] readBuffer = new byte[0x10];
+        int readResult = deviceConnection.bulkTransfer(epIn, readBuffer, 0x10, 1000);
+        if (readResult > 0)
+            return Arrays.copyOf(readBuffer, readResult);
+        throw new Exception(errorMessage + " (" + readResult + ")");
     }
 
     @Override
