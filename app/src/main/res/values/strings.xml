@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">NS-USBloader</string>
     <string name="select_file_btn">Select files</string>
     <string name="popup_non_supported_format">File type not supported</string>
@@ -58,23 +58,23 @@
     <string name="application_needs_usb">Application requires permission to access USB device</string>
     <string name="application_needs_notifications">Application requires permission to show notifications</string>
     <string name="application_needs_local_net">Application requires permission to access devices within local network</string>
-    <string name="rcm">RCM payload (Fusee Gelée)</string>
-    <string name="rcm_status_sent">Payload sent. Check your NS.</string>
-    <string name="rcm_err_not_supported">This device does not support RCM payload (JNI is not available)</string>
-    <string name="rcm_err_device_id">Unable to read the RCM device ID</string>
-    <string name="rcm_err_chunk_failed">Failed to send payload chunk %1$d</string>
-    <string name="rcm_err_interrupted">Sending was interrupted. NS must re-enter RCM mode.</string>
-    <string name="rcm_err_smash_failed">Failed to smash the stack (code %1$d)</string>
-    <string name="rcm_no_payload">No payload selected</string>
+    <string name="rcm" tools:ignore="MissingTranslation">RCM payload (Fusee Gelée)</string>
+    <string name="rcm_status_sent" tools:ignore="MissingTranslation">Payload sent. Check your NS.</string>
+    <string name="rcm_err_not_supported" tools:ignore="MissingTranslation">This device does not support RCM payload (JNI is not available)</string>
+    <string name="rcm_err_device_id" tools:ignore="MissingTranslation">Unable to read the RCM device ID</string>
+    <string name="rcm_err_chunk_failed" tools:ignore="MissingTranslation">Failed to send payload chunk %1$d</string>
+    <string name="rcm_err_interrupted" tools:ignore="MissingTranslation">Sending was interrupted. NS must re-enter RCM mode.</string>
+    <string name="rcm_err_smash_failed" tools:ignore="MissingTranslation">Failed to smash the stack (code %1$d)</string>
+    <string name="rcm_no_payload" tools:ignore="MissingTranslation">No payload selected</string>
     <string name="rcm_payload_fmt" translatable="false">%1$s (%2$s)</string>
-    <string name="rcm_select_payload_btn">Select payload</string>
-    <string name="rcm_recents_btn">Recents</string>
-    <string name="rcm_send_btn">Send payload</string>
-    <string name="rcm_recents_dialog_title">Recent payloads</string>
-    <string name="rcm_clear_recents">Clear recents</string>
-    <string name="rcm_no_recents">No recent payloads yet</string>
-    <string name="rcm_err_recent_expired">This payload file is no longer accessible. Please select it again.</string>
-    <string name="rcm_err_no_payload_selected">Select a payload file first</string>
-    <string name="rcm_err_payload_size">Payload file must be between %1$d and %2$d bytes</string>
-    <string name="settings_rcm_auto_send">Send RCM payload automatically on device connect</string>
+    <string name="rcm_select_payload_btn" tools:ignore="MissingTranslation">Select payload</string>
+    <string name="rcm_recents_btn" tools:ignore="MissingTranslation">Recents</string>
+    <string name="rcm_send_btn" tools:ignore="MissingTranslation">Send payload</string>
+    <string name="rcm_recents_dialog_title" tools:ignore="MissingTranslation">Recent payloads</string>
+    <string name="rcm_clear_recents" tools:ignore="MissingTranslation">Clear recents</string>
+    <string name="rcm_no_recents" tools:ignore="MissingTranslation">No recent payloads yet</string>
+    <string name="rcm_err_recent_expired" tools:ignore="MissingTranslation">This payload file is no longer accessible. Please select it again.</string>
+    <string name="rcm_err_no_payload_selected" tools:ignore="MissingTranslation">Select a payload file first</string>
+    <string name="rcm_err_payload_size" tools:ignore="MissingTranslation">Payload file must be between %1$d and %2$d bytes</string>
+    <string name="settings_rcm_auto_send" tools:ignore="MissingTranslation">Send RCM payload automatically on device connect</string>
 </resources>
