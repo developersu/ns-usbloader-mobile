@@ -11,6 +11,7 @@ Please note: You will need USB-OTG cable. Otherwise, you'll be charging phone.
 <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="Application logo" width="500"/>
 
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.png" alt="screenshot-1" width="250"/>  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.png" alt="screenshot-2" width="250"/>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.png" alt="screenshot-3" width="250"/>    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.png" alt="screenshot-4" width="250"/>
 
 #### License
 
@@ -21,8 +22,8 @@ Logo font: [Play](https://fonts.google.com/specimen/Play) by Jonas Hecksher. Ope
 
 ### System requirements
 
-* Mix: Android 4.0.3
-* Max (tested): Android 16
+* Mix: Android 4.0.3 (RCM feature requires Android 5.0+)
+* Max (tested): Android 17
 * USB-OTG support / WiFi
 
 ### Usage
