@@ -1,5 +1,5 @@
-This is application-installer for N.Switch. Should be used with NS homebrew applications installed on console. Such as Huntereb/Awoo-Installer and XorTroll/GoldLeaf.
+This is application-installer and Fusee Gelée RCM payload tool for N.Switch. Should be used with NS homebrew applications installed on console. Such as Huntereb/Awoo-Installer and XorTroll/GoldLeaf.
 
 For Huntereb/Awoo-Installer USB and NET (Wi-Fi) installations supported.
-For XorTroll/GoldLeaf USB installation supported. Testested on version 1.2.0.
+For XorTroll/GoldLeaf USB installation supported. Tested on version 1.2.0.
 
